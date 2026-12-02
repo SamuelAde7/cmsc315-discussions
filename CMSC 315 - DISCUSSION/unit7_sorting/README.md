@@ -28,3 +28,23 @@ Your reflection should be approximately 150–200 words and address the followin
 1. What concepts or skills did you learn while completing this assignment?
 2. What challenges did you encounter, and how did you overcome them?
 3. Compare and constrast each sorting algorithm based on efficiency differences, tradeoffs made, and when to each.
+
+Student Implementation Summary
+Bubble Sort
+Implemented Bubble Sort using adjacent comparisons and swaps.
+Added an optimization to stop when no swaps occurred.
+Merge Sort
+Implemented Merge Sort using recursion and divide-and-conquer.
+Created a merge function to combine sorted sublists.
+Dataset Testing
+Tested both algorithms on multiple datasets.
+Verified that both produced identical sorted output.
+Edge Cases
+Tested an empty list.
+Tested an already sorted list.
+Tested a list containing duplicate values.
+Performance Analysis
+Observed that Bubble Sort is easier to understand but less efficient.
+Observed that Merge Sort performs better on larger datasets because of its O(n log n) time complexity.
+Real-World Scenario
+Demonstrated how streaming platforms can use efficient sorting algorithms to organize recommendation lists.

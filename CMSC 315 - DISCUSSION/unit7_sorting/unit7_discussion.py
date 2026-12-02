@@ -26,9 +26,30 @@ def bubble_sort(lst):
     - Continue until the list is sorted.
     - Return the sorted list.
     - Add meaningful comments.
-
     """
-    pass
+
+    # Create a copy so the original list remains unchanged.
+    sorted_list = lst.copy()
+
+    n = len(sorted_list)
+
+    for i in range(n):
+        swapped = False
+
+        # Compare adjacent elements.
+        for j in range(0, n - i - 1):
+
+            # Swap values if they are out of order.
+            if sorted_list[j] > sorted_list[j + 1]:
+                sorted_list[j], sorted_list[j + 1] = \
+                    sorted_list[j + 1], sorted_list[j]
+                swapped = True
+
+        # Stop early if no swaps occurred.
+        if not swapped:
+            break
+
+    return sorted_list
 
 
 def merge_sort(lst):
@@ -43,9 +64,20 @@ def merge_sort(lst):
     - Merge the sorted halves together.
     - Return the sorted list.
     - Add meaningful comments.
-
     """
-    pass
+
+    # Base case: lists with 0 or 1 element are already sorted.
+    if len(lst) <= 1:
+        return lst
+
+    midpoint = len(lst) // 2
+
+    # Divide the list into two halves.
+    left = merge_sort(lst[:midpoint])
+    right = merge_sort(lst[midpoint:])
+
+    # Merge the sorted halves.
+    return merge(left, right)
 
 
 def merge(left, right):
@@ -60,7 +92,28 @@ def merge(left, right):
     - Return the merged sorted list.
     - Add meaningful comments.
     """
-    pass
+
+    result = []
+
+    left_index = 0
+    right_index = 0
+
+    # Compare values from both lists and build
+    # a new sorted result list.
+    while left_index < len(left) and right_index < len(right):
+
+        if left[left_index] <= right[right_index]:
+            result.append(left[left_index])
+            left_index += 1
+        else:
+            result.append(right[right_index])
+            right_index += 1
+
+    # Append any remaining values.
+    result.extend(left[left_index:])
+    result.extend(right[right_index:])
+
+    return result
 
 
 def main():
@@ -69,49 +122,54 @@ def main():
     # ===============================
     # TODO (Student): DATASET #1
     # ===============================
-    #
-    # Requirements:
-    # 1. Create an unsorted list containing at least 7 values.
-    # 2. Display the original list.
-    # 3. Sort the list using Bubble Sort.
-    # 4. Sort the same list using Merge Sort.
-    # 5. Clearly label and display all results.
+
+    dataset1 = [42, 15, 87, 23, 5, 61, 38]
 
     print("\n=== DATASET #1 ===")
-    print("TODO: Create an unsorted dataset and test both sorting algorithms.")
+    print("Original:", dataset1)
+    print("Bubble Sort:", bubble_sort(dataset1))
+    print("Merge Sort:", merge_sort(dataset1))
 
     # ===============================
     # TODO (Student): DATASET #2
     # ===============================
-    #
-    # Requirements:
-    # 1. Create a second dataset.
-    # 2. Use different values than Dataset #1.
-    # 3. Sort using both algorithms.
-    # 4. Compare the results.
+
+    dataset2 = [99, 12, 75, 44, 18, 63, 27, 3]
 
     print("\n=== DATASET #2 ===")
-    print("TODO: Create a second dataset and compare sorting results.")
+    print("Original:", dataset2)
+    print("Bubble Sort:", bubble_sort(dataset2))
+    print("Merge Sort:", merge_sort(dataset2))
 
     # ===============================
     # TODO (Student): EDGE CASES
     # ===============================
-    #
-    # Demonstrate at least two edge cases.
-    #
-    # Example ideas:
-    # - Empty list
-    # - Already sorted list
-    # - Reverse-sorted list
-    # - List with duplicate values
-    # - Single-element list
-    #
-    # Explain what happens in each case.
 
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
 
+    # Edge Case 1: Empty list
+    empty_list = []
+    print("\nEmpty List:")
+    print("Bubble Sort:", bubble_sort(empty_list))
+    print("Merge Sort:", merge_sort(empty_list))
 
+    # Edge Case 2: Already sorted list
+    sorted_list = [1, 2, 3, 4, 5]
+    print("\nAlready Sorted List:")
+    print("Bubble Sort:", bubble_sort(sorted_list))
+    print("Merge Sort:", merge_sort(sorted_list))
+
+    # Edge Case 3: List with duplicates
+    duplicates = [4, 2, 4, 1, 2]
+    print("\nList with Duplicates:")
+    print("Bubble Sort:", bubble_sort(duplicates))
+    print("Merge Sort:", merge_sort(duplicates))
+
+    # Real-world example
+    print("\n=== REAL-WORLD EXAMPLE ===")
+    print("Streaming services sort content recommendations.")
+    print("Merge Sort is often preferred for larger datasets")
+    print("because it scales better than Bubble Sort.")
 
 
 if __name__ == "__main__":
